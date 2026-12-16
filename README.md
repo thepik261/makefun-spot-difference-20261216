@@ -1,30 +1,34 @@
-# 🏮 Pasar Malam Lentera — 12 Babak · 96 Perbedaan · 3 Mode
+# 🕵️ Kasus Lentera Palsu — 20 Babak · 216 Perbedaan · 4 Alat Detektif
 
 [![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/thepik261/makefun-spot-difference-20261216/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/thepik261/makefun-spot-difference-20261216/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-Game cari-perbedaan (spot the difference) berbahasa Indonesia yang berjalan
-sepenuhnya offline di peramban desktop: dua gambar nyaris identik berdampingan,
-klik bedanya di panel mana pun, penanda cincin hijau muncul di kedua panel, dan
-penghitung besar menunjukkan berapa perbedaan yang masih tersisa.
+Besok fajar Festival Seribu Lentera dibuka — tapi semalam pemalsu mengganti
+lentera-lenteranya satu per satu. Kamu detektif pasar malamnya: bandingkan
+gambar asli dan kembarnya, cap tiap bukti palsu, bongkar pemalsunya sebelum
+fajar. Game cari-perbedaan berbahasa Indonesia, sepenuhnya offline di
+peramban desktop.
 
 ## Isi permainan
 
-- **12 babak** bertema Nusantara: Gerbang Lentera, Pelabuhan Fajar, Kebun Teh
-  Pagi, Stasiun Kota, Taman Layang-Layang, Warung Kopi Senja, Desa di Kaki
-  Gunung, Pantai Bintang Laut, Perpustakaan Tua, Sawah Emas, Kota Hujan Neon,
-  dan Festival Seribu Lentera.
-- **96 perbedaan** total (5–11 per babak) dengan 6 jenis ubahan: benda hilang,
-  berganti warna, membesar, mengecil, lambang berganti, dan berbalik arah —
-  tersebar di antara 20 jenis benda yang dilukis prosedural di kanvas.
-- **3 mode**: 🌙 Santai (tanpa waktu, 5 petunjuk), ⚡ Kilat (balapan waktu,
-  meleset −3 detik), 🔥 Ahli (waktu ketat, 1 petunjuk, sasaran lebih kecil,
-  meleset −6 detik).
-- Kombo beruntun sampai ×8, skor + bonus waktu, bintang 1–3 per babak yang
-  tersimpan, peta babak dengan kunci berurutan, petunjuk cincin berdenyut,
-  lensa pembesar 2,1×, jeda, bunyi sintesis WebAudio, dan kendali papan ketik
-  penuh (panah + Enter, H/L/P/M).
+- **20 babak dalam 4 bab penyelidikan** (Lentera yang Salah, Jejak di
+  Pelabuhan, Kota yang Berkedip, Malam Puncak Festival) — dari Gerbang
+  Lentera sampai Festival Seribu Lentera, tiap babak dengan ringkasan kasus.
+- **216 perbedaan** total (6–16 per babak) dengan 6 jenis ubahan: benda
+  hilang, berganti warna, membesar, mengecil, lambang berganti, berbalik
+  arah — di antara 26 jenis benda lukisan prosedural (lampion, warung,
+  perahu, kucing pasar, jam menara, kunci bengkel, permata cap, lonceng…).
+- **4 alat detektif bernama**: 🔍 Kaca Pembesar 2,1×, 🔦 Sinar UV (tinta cap
+  pemalsu berpendar ungu), 👁 Kedip-Banding (tahan B: panel kembar berkedip
+  jadi asli), dan Cap Bukti di kedua panel untuk tiap bukti ketemu.
+- **Taruhan fajar**: 3 mode — 🌙 Santai (tanpa waktu, 5 petunjuk), ⚡ Kilat
+  (balapan fajar, meleset −3 detik), 🔥 Ahli (fajar cepat, 1 petunjuk,
+  sasaran lebih kecil, meleset −6 detik).
+- Berkas kasus 0/216 bukti, kombo sampai ×8, bonus fajar, bintang 1–3 per
+  babak tersimpan, peta kasus 20 babak, petunjuk cincin berdenyut, jeda,
+  bunyi sintesis WebAudio, kendali papan ketik penuh (panah + Enter,
+  L/U/B/H/P/M).
 
 ## Menjalankan
 

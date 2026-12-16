@@ -1,9 +1,10 @@
-// main.js — Pasar Malam Lentera: 12 babak · 96 perbedaan · 3 mode (Santai/Kilat/Ahli).
-// Klik beda di panel mana pun; penanda cincin muncul di kedua panel, penghitung sisa turun.
+// main.js — Kasus Lentera Palsu: detektif pasar malam, 20 babak · 216 perbedaan.
+// 4 alat detektif: Kaca Pembesar, Sinar UV, Kedip-Banding, Cap Bukti. Taruhan: fajar.
 
-import { LEVELS, PANEL_W, PANEL_H, buildSceneItems } from "./scenes.js";
+import { LEVELS, CHAPTERS, TOTAL_DIFFS, PANEL_W, PANEL_H, buildSceneItems } from "./scenes.js";
 import { paintScene } from "./paint.js";
 import { makeDifferences, differenceAt } from "./differences.js";
+import { CASE_HOOK, chapterIntro, caseProgress } from "./story.js";
 import { sfx, setSoundEnabled, isSoundEnabled } from "./audio.js";
 
 const MODES = {
@@ -18,9 +19,11 @@ const state = {
   level: 0, mode: "santai", items: [], twinItems: [], differences: [],
   score: 0, combo: 1, comboTimer: 0, mistakes: 0, hintsLeft: 5,
   timeLeft: Infinity, timeTotal: Infinity, playing: false, paused: false,
-  hintDiff: null, hintUntil: 0, lens: false, hover: null, cursor: { x: 280, y: 220, panel: "left" },
+  hintDiff: null, hintUntil: 0, lens: false, uv: false, blink: false,
+  hover: null, cursor: { x: 280, y: 220, panel: "left" },
   ripples: [], floaters: [], shakeUntil: 0, lastTickSecond: -1,
   stars: JSON.parse(localStorage.getItem("lentera-stars") || "[]"),
+  evidence: JSON.parse(localStorage.getItem("lentera-evidence") || "[]"),
 };
 
 function offscreen(items) {
@@ -48,7 +51,9 @@ function startLevel(levelIndex, keepScore = false) {
   leftImage = offscreen(state.items);
   rightImage = offscreen(state.twinItems);
   $("overlay").hidden = true;
-  $("ticker").textContent = `Babak ${levelIndex + 1}: ${level.name} — ${level.diffs} perbedaan menunggu.`;
+  $("ticker").textContent = levelIndex % 5 === 0
+    ? chapterIntro(CHAPTERS[level.chapter])
+    : `Babak ${levelIndex + 1}: ${level.name} — ${level.diffs} bukti palsu menunggu dicap.`;
   updateHud();
 }
 
@@ -68,6 +73,9 @@ function updateHud() {
   bar.classList.toggle("low", state.timeLeft !== Infinity && state.timeLeft <= 10);
   $("pips").innerHTML = state.differences
     .map((d) => `<span class="pip${d.found ? " found" : ""}"></span>`).join("");
+  const foundTotal = state.evidence.reduce((a, b) => a + (b || 0), 0);
+  $("caseText").textContent = caseProgress(foundTotal, TOTAL_DIFFS);
+  $("caseFill").style.width = `${foundTotal / TOTAL_DIFFS * 100}%`;
 }
 
 function toast(text, color = "#2ecc71") {
@@ -81,7 +89,31 @@ function drawPanel(canvas, image, side) {
   const ctx = canvas.getContext("2d");
   ctx.save();
   if (performance.now() < state.shakeUntil) ctx.translate((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 7);
-  ctx.drawImage(image, 0, 0);
+  // Kedip-Banding: panel kembar berkedip jadi gambar asli 3×/detik — yang berubah melompat.
+  const blinking = state.blink && side === "right" && Math.floor(performance.now() / 170) % 2 === 0;
+  ctx.drawImage(blinking ? leftImage : image, 0, 0);
+  if (state.blink && side === "right") {
+    ctx.fillStyle = "#111827cc"; ctx.fillRect(10, 10, 196, 34);
+    ctx.fillStyle = "#6ef3ff"; ctx.font = "bold 19px sans-serif";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("👁 KEDIP-BANDING", 20, 28);
+  }
+  // Sinar UV: ruangan digelapkan ungu, tinta cap pemalsu (bukti uv) berpendar.
+  if (state.uv) {
+    ctx.fillStyle = "#2a0a4acc"; ctx.fillRect(0, 0, PANEL_W, PANEL_H);
+    for (const diff of state.differences) {
+      if (diff.found || !diff.uv) continue;
+      const g = ctx.createRadialGradient(diff.x, diff.y, 0, diff.x, diff.y, diff.radius * 1.5);
+      g.addColorStop(0, "#e879f9ee"); g.addColorStop(1, "transparent");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(diff.x, diff.y, diff.radius * 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fdf4ff"; ctx.font = "bold 22px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("✦", diff.x, diff.y);
+    }
+    ctx.fillStyle = "#f0abfc"; ctx.font = "bold 18px sans-serif";
+    ctx.textAlign = "left"; ctx.fillText("🔦 SINAR UV", 16, PANEL_H - 20);
+  }
   // Penanda cincin untuk setiap beda yang sudah ketemu — di kedua panel.
   for (const diff of state.differences) {
     if (!diff.found) continue;
@@ -94,6 +126,14 @@ function drawPanel(canvas, image, side) {
     ctx.fillStyle = "#fff"; ctx.font = "bold 15px sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText("✓", diff.x + diff.radius * 0.58, diff.y - diff.radius * 0.57);
+    // Cap Bukti detektif: label miring di bawah cincin.
+    ctx.save();
+    ctx.translate(diff.x, diff.y + diff.radius * 0.86); ctx.rotate(-0.14);
+    ctx.fillStyle = "#dcfce7"; ctx.fillRect(-42, -10, 84, 20);
+    ctx.strokeStyle = "#14532d"; ctx.lineWidth = 2; ctx.strokeRect(-42, -10, 84, 20);
+    ctx.fillStyle = "#14532d"; ctx.font = "900 13px sans-serif";
+    ctx.fillText("CAP BUKTI", 0, 1);
+    ctx.restore();
   }
   // Cincin petunjuk berdenyut.
   if (state.hintDiff && performance.now() < state.hintUntil) {
@@ -205,18 +245,20 @@ function finishLevel(won) {
     const stars = state.mistakes === 0 ? 3 : state.mistakes <= 3 ? 2 : 1;
     state.stars[state.level] = Math.max(state.stars[state.level] || 0, stars);
     localStorage.setItem("lentera-stars", JSON.stringify(state.stars));
+    state.evidence[state.level] = LEVELS[state.level].diffs;
+    localStorage.setItem("lentera-evidence", JSON.stringify(state.evidence));
     sfx.win();
     const last = state.level === LEVELS.length - 1;
-    showOverlay(last ? "🏆 Festival Tamat!" : "🎉 Babak Selesai!",
+    showOverlay(last ? "🏆 Kasus Terungkap!" : "🕵️ Bukti Lengkap!",
       `${"★".repeat(stars)}${"☆".repeat(3 - stars)} · Skor ${state.score.toLocaleString("id-ID")}` +
-      (timeBonus ? ` (termasuk bonus waktu +${timeBonus})` : "") +
-      (last ? " — semua 96 perbedaan ketemu!" : ""),
+      (timeBonus ? ` (termasuk bonus fajar +${timeBonus})` : "") +
+      (last ? " — 216/216 bukti terkumpul, pemalsu tertangkap sebelum fajar!" : ""),
       last ? [] : [{ label: "Babak Berikutnya ▶", action: () => startLevel(state.level + 1, true) }],
       [{ label: "🗺 Peta Babak", action: showMap }, { label: "↻ Main Lagi", action: () => startLevel(state.level) }]);
   } else {
     sfx.lose();
-    showOverlay("⏰ Waktu Habis!",
-      `Masih sisa ${remaining()} perbedaan di babak ${state.level + 1}. Skor ${state.score.toLocaleString("id-ID")}.`,
+    showOverlay("🌅 Fajar Terbit!",
+      `Masih sisa ${remaining()} bukti palsu di babak ${state.level + 1} — pemalsu lolos kali ini. Skor ${state.score.toLocaleString("id-ID")}.`,
       [{ label: "↻ Coba Lagi", action: () => startLevel(state.level) }],
       [{ label: "🗺 Peta Babak", action: showMap }]);
   }
@@ -244,9 +286,10 @@ function showOverlay(title, sub, primary = [], secondary = []) {
 }
 
 function showMap() {
-  $("overlayTitle").textContent = "🗺 Peta Babak — 12 Babak · 96 Perbedaan";
+  $("overlayTitle").textContent = "🗺 Peta Kasus — 20 Babak · 216 Perbedaan · 4 Bab";
   const totalStars = state.stars.reduce((a, b) => a + (b || 0), 0);
-  $("overlaySub").textContent = `Bintang terkumpul ${totalStars} dari ${LEVELS.length * 3} · mode ${MODES[state.mode].label}`;
+  const foundTotal = state.evidence.reduce((a, b) => a + (b || 0), 0);
+  $("overlaySub").textContent = `${CASE_HOOK} Bintang ${totalStars}/${LEVELS.length * 3} · bukti ${foundTotal}/${TOTAL_DIFFS} · mode ${MODES[state.mode].label}`;
   const grid = $("levelGrid");
   grid.innerHTML = "";
   LEVELS.forEach((level, i) => {
@@ -311,6 +354,16 @@ document.querySelectorAll(".modeBtn").forEach((btn) => {
 });
 $("hintBtn").onclick = useHint;
 $("lensBtn").onclick = () => { state.lens = !state.lens; $("lensBtn").classList.toggle("active", state.lens); };
+$("uvBtn").onclick = () => {
+  state.uv = !state.uv;
+  $("uvBtn").classList.toggle("active", state.uv);
+  if (state.uv) toast("🔦 Sinar UV: tinta cap pemalsu berpendar ungu!", "#e879f9");
+};
+const blinkBtn = $("blinkBtn");
+blinkBtn.addEventListener("pointerdown", () => { state.blink = true; blinkBtn.classList.add("active"); });
+for (const ev of ["pointerup", "pointerleave", "pointercancel"]) {
+  blinkBtn.addEventListener(ev, () => { state.blink = false; blinkBtn.classList.remove("active"); });
+}
 $("mapBtn").onclick = showMap;
 $("pauseBtn").onclick = togglePause;
 $("restartBtn").onclick = () => startLevel(state.level);
@@ -335,8 +388,13 @@ window.addEventListener("keydown", (event) => {
   else if (event.key === "Enter" || event.key === " ") { guess(cur.x, cur.y, cur.panel); event.preventDefault(); }
   else if (event.key.toLowerCase() === "h") useHint();
   else if (event.key.toLowerCase() === "l") $("lensBtn").click();
+  else if (event.key.toLowerCase() === "u") $("uvBtn").click();
+  else if (event.key.toLowerCase() === "b") { state.blink = true; $("blinkBtn").classList.add("active"); }
   else if (event.key.toLowerCase() === "p") togglePause();
   else if (event.key.toLowerCase() === "m") showMap();
+});
+window.addEventListener("keyup", (event) => {
+  if (event.key.toLowerCase() === "b") { state.blink = false; $("blinkBtn").classList.remove("active"); }
 });
 
 let lastFrame = performance.now();
@@ -361,33 +419,42 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// Adegan tangkapan layar (?shot=cover|map|win|ahli): keadaan main sungguhan untuk dossier.
+// Adegan tangkapan layar (?shot=cover|map|win|uv): keadaan main sungguhan untuk dossier.
 const shot = new URLSearchParams(location.search).get("shot");
 if (shot === "map") {
-  state.stars = [3, 3, 2, 3, 2, 1, 0, 0, 0, 0, 0, 0];
-  startLevel(5); showMap();
+  state.stars = [3, 3, 3, 2, 3, 2, 3, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  state.evidence = LEVELS.map((l, i) => (i < 10 ? l.diffs : 0));
+  startLevel(10); showMap();
 } else if (shot === "win") {
-  startLevel(2);
+  state.evidence = LEVELS.map((l) => l.diffs);
+  startLevel(19);
   state.differences.forEach((d) => { d.found = true; });
-  state.score = 2850; finishLevel(true);
-} else if (shot === "ahli") {
+  state.score = 18950; finishLevel(true);
+} else if (shot === "uv") {
   state.mode = "ahli";
   document.querySelectorAll(".modeBtn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "ahli"));
-  startLevel(11);
-  state.differences.slice(0, 7).forEach((d) => { d.found = true; });
-  state.score = 4200; state.combo = 6; state.timeLeft = 47; state.hintsLeft = 1;
-  state.hintDiff = state.differences[8]; state.hintUntil = performance.now() + 60000;
+  state.evidence = LEVELS.map((l, i) => (i < 14 ? l.diffs : 0));
+  startLevel(14);
+  state.differences.slice(0, 6).forEach((d) => { d.found = true; });
+  state.score = 6400; state.combo = 7; state.timeLeft = 52; state.hintsLeft = 1;
+  state.uv = true; $("uvBtn").classList.add("active");
+  state.blink = true; $("blinkBtn").classList.add("active");
   state.lens = true; $("lensBtn").classList.add("active");
-  state.hover = { side: "right", x: state.differences[8].x, y: state.differences[8].y };
-  $("ticker").textContent = "Mode Ahli: sisa 4 — lensa menyala, cincin petunjuk berdenyut!";
+  const open = state.differences.filter((d) => !d.found)
+    .sort((a, b) => Math.hypot(a.x - 280, a.y - 220) - Math.hypot(b.x - 280, b.y - 220))[0];
+  state.hover = { side: "right", x: open.x, y: open.y };
+  $("ticker").textContent = "Sinar UV + Kedip-Banding: tinta cap pemalsu berpendar ungu!";
   updateHud();
 } else {
-  startLevel(shot === "cover" ? 5 : 0);
+  if (shot === "cover") state.evidence = LEVELS.map((l, i) => (i < 19 ? l.diffs : 0));
+  startLevel(shot === "cover" ? 19 : 0);
   if (shot === "cover") {
-    state.differences.slice(0, 4).forEach((d) => { d.found = true; });
-    state.score = 1400; state.combo = 5;
-    state.hintDiff = state.differences[4]; state.hintUntil = performance.now() + 60000;
-    $("ticker").textContent = "4 ketemu, sisa 4 — cincin kuning adalah petunjuk!";
+    state.mode = "kilat";
+    document.querySelectorAll(".modeBtn").forEach((b) => b.classList.toggle("active", b.dataset.mode === "kilat"));
+    state.differences.slice(0, 9).forEach((d) => { d.found = true; });
+    state.score = 9200; state.combo = 8; state.timeLeft = 74; state.timeTotal = 190; state.hintsLeft = 2;
+    state.hintDiff = state.differences[9]; state.hintUntil = performance.now() + 60000;
+    $("ticker").textContent = "Babak 20: 9 bukti dicap, sisa 7 — pemalsu hampir tertangkap!";
     updateHud();
   }
 }

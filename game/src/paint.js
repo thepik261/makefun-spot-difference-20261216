@@ -236,6 +236,63 @@ const PAINTERS = {
   },
 };
 
+Object.assign(PAINTERS, {
+  cat(ctx, it) {
+    ctx.fillStyle = it.color; ctx.beginPath();
+    ctx.ellipse(it.x, it.y + it.size * 0.35, it.size * 0.62, it.size * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+    circle(ctx, it.x + it.size * 0.42 * it.flip, it.y - it.size * 0.28, it.size * 0.42, it.color);
+    tri(ctx, it.x + it.size * 0.12 * it.flip, it.y - it.size * 0.55, it.x + it.size * 0.34 * it.flip, it.y - it.size * 0.95, it.x + it.size * 0.48 * it.flip, it.y - it.size * 0.5, it.color);
+    tri(ctx, it.x + it.size * 0.55 * it.flip, it.y - it.size * 0.58, it.x + it.size * 0.85 * it.flip, it.y - it.size * 0.9, it.x + it.size * 0.82 * it.flip, it.y - it.size * 0.42, it.color);
+    circle(ctx, it.x + it.size * 0.32 * it.flip, it.y - it.size * 0.32, 3.5, "#111");
+    circle(ctx, it.x + it.size * 0.58 * it.flip, it.y - it.size * 0.32, 3.5, "#111");
+    circle(ctx, it.x + it.size * 0.45 * it.flip, it.y - it.size * 0.16, 4, it.color2);
+    ctx.strokeStyle = it.color; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath();
+    ctx.moveTo(it.x - it.size * 0.55 * it.flip, it.y + it.size * 0.55);
+    ctx.quadraticCurveTo(it.x - it.size * 1.05 * it.flip, it.y + it.size * 0.2, it.x - it.size * 0.95 * it.flip, it.y - it.size * 0.45);
+    ctx.stroke();
+  },
+  clock(ctx, it) {
+    circle(ctx, it.x, it.y, it.size * 0.78, "#5d4030");
+    circle(ctx, it.x, it.y, it.size * 0.64, "#fff7e6");
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      circle(ctx, it.x + Math.cos(a) * it.size * 0.52, it.y + Math.sin(a) * it.size * 0.52, 2.6, "#8a5a1d");
+    }
+    line(ctx, it.x, it.y, it.x + it.size * 0.4 * it.flip, it.y - it.size * 0.3, "#2b2b3a", 5);
+    line(ctx, it.x, it.y, it.x - it.size * 0.18 * it.flip, it.y - it.size * 0.5, it.color, 4);
+    circle(ctx, it.x, it.y, 5, it.color2);
+    tri(ctx, it.x - it.size * 0.5, it.y - it.size * 0.95, it.x + it.size * 0.5, it.y - it.size * 0.95, it.x, it.y - it.size * 1.3, it.color);
+  },
+  key(ctx, it) {
+    ctx.strokeStyle = "#f2c14e"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(it.x - it.size * 0.42 * it.flip, it.y - it.size * 0.3, it.size * 0.34, 0, Math.PI * 2); ctx.stroke();
+    line(ctx, it.x - it.size * 0.18 * it.flip, it.y - it.size * 0.08, it.x + it.size * 0.72 * it.flip, it.y + it.size * 0.62, "#f2c14e", 8);
+    line(ctx, it.x + it.size * 0.42 * it.flip, it.y + it.size * 0.38, it.x + it.size * 0.72 * it.flip, it.y + it.size * 0.18, "#f2c14e", 7);
+    line(ctx, it.x + it.size * 0.66 * it.flip, it.y + it.size * 0.58, it.x + it.size * 0.95 * it.flip, it.y + it.size * 0.38, "#f2c14e", 7);
+    circle(ctx, it.x - it.size * 0.42 * it.flip, it.y - it.size * 0.3, 6, it.color);
+  },
+  gem(ctx, it) {
+    tri(ctx, it.x - it.size * 0.7, it.y - it.size * 0.35, it.x + it.size * 0.7, it.y - it.size * 0.35, it.x, it.y + it.size * 0.85, it.color);
+    tri(ctx, it.x - it.size * 0.7, it.y - it.size * 0.35, it.x, it.y - it.size * 0.35, it.x, it.y + it.size * 0.85, it.color2);
+    tri(ctx, it.x - it.size * 0.7, it.y - it.size * 0.35, it.x - it.size * 0.3, it.y - it.size * 0.8, it.x + it.size * 0.3, it.y - it.size * 0.8, it.color2);
+    tri(ctx, it.x + it.size * 0.7, it.y - it.size * 0.35, it.x + it.size * 0.3, it.y - it.size * 0.8, it.x - it.size * 0.3, it.y - it.size * 0.8, "#ffffff88");
+    ctx.fillStyle = "#fff"; ctx.font = `bold ${it.size * 0.5}px sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("✦", it.x, it.y - it.size * 0.05);
+  },
+  bell(ctx, it) {
+    ctx.fillStyle = it.color; ctx.beginPath();
+    ctx.moveTo(it.x - it.size * 0.62, it.y + it.size * 0.55);
+    ctx.quadraticCurveTo(it.x - it.size * 0.55, it.y - it.size * 0.55, it.x, it.y - it.size * 0.72);
+    ctx.quadraticCurveTo(it.x + it.size * 0.55, it.y - it.size * 0.55, it.x + it.size * 0.62, it.y + it.size * 0.55);
+    ctx.closePath(); ctx.fill();
+    rect(ctx, it.x - it.size * 0.72, it.y + it.size * 0.55, it.size * 1.44, it.size * 0.2, it.color2);
+    circle(ctx, it.x, it.y + it.size * 0.92, it.size * 0.2, "#f2c14e");
+    line(ctx, it.x, it.y - it.size * 0.72, it.x, it.y - it.size * 1.05, "#8a5a1d", 5);
+    ctx.fillStyle = "#fff"; ctx.font = `bold ${it.size * 0.55}px sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(it.glyph, it.x, it.y + it.size * 0.05);
+  },
+});
+
 export function paintItem(ctx, item) {
   ctx.save();
   ctx.shadowColor = "#00000055"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 4;

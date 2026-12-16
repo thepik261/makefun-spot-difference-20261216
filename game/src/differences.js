@@ -17,7 +17,8 @@ const NAMES = {
   kite: "Layang-layang", lamp: "Lampu jalan", sign: "Papan tanda", umbrella: "Payung",
   balloon: "Balon", flag: "Bendera", tent: "Tenda", crate: "Peti buah", jar: "Guci",
   flower: "Bunga", bird: "Burung", cloud: "Awan", star: "Bintang", mountain: "Gunung",
-  window: "Jendela", wheel: "Bianglala",
+  window: "Jendela", wheel: "Bianglala", cat: "Kucing pasar", clock: "Jam menara",
+  key: "Kunci bengkel", gem: "Permata cap", bell: "Lonceng kuil",
 };
 
 const ALT_COLORS = ["#e63946", "#35b6e8", "#2ecc71", "#9b5de5", "#ffd93d", "#f15bb5"];
@@ -27,12 +28,12 @@ const ALT_GLYPHS = "★♥♦●▲✿☀☾";
 export function makeDifferences(items, levelIndex, diffCount) {
   const rand = seededRandom(31337 + levelIndex * 1013);
   // Calon: benda besar di badan gambar dulu, benda langit belakangan.
-  const candidates = items.filter((it) => it.y > 70 && it.size >= 28)
+  const candidates = items.filter((it) => it.y > 70 && it.size >= 25)
     .sort(() => rand() - 0.5);
   const chosen = [];
   for (const item of candidates) {
     if (chosen.length >= diffCount) break;
-    if (chosen.some((c) => Math.hypot(c.x - item.x, c.y - item.y) < 96)) continue;
+    if (chosen.some((c) => Math.hypot(c.x - item.x, c.y - item.y) < 68)) continue;
     chosen.push(item);
   }
   for (const item of candidates) {
@@ -58,8 +59,10 @@ export function makeDifferences(items, levelIndex, diffCount) {
     if (spec.kind === "flip") { twin.flip = -item.flip; twin.color2 = "#111827"; }
     return {
       id: i, itemId: item.id, kind: spec.kind,
-      x: item.x, y: item.y, radius: Math.max(34, item.size * 1.15),
-      label: `${NAMES[item.type] || "Benda"} ${spec.label}`,
+      x: item.x, y: item.y, radius: Math.max(32, item.size * 1.12),
+      // Tiap bukti ke-4 ber-tinta UV: berpendar ungu di bawah Sinar UV detektif.
+      uv: i % 4 === 3,
+      label: `Bukti #${i + 1}: ${NAMES[item.type] || "Benda"} ${spec.label}`,
       found: false,
     };
   });

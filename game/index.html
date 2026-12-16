@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasar Malam Lentera — 12 Babak · 96 Perbedaan · 3 Mode</title>
+<title>Kasus Lentera Palsu — 20 Babak · 216 Perbedaan · 4 Alat Detektif</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="stage">
   <header id="hud">
     <div id="brand">
-      <h1>🏮 Pasar Malam Lentera</h1>
-      <p id="tagline">12 babak · 96 perbedaan · 3 mode — klik bedanya di panel mana pun!</p>
+      <h1>🕵️ Kasus Lentera Palsu</h1>
+      <p id="tagline">Detektif pasar malam: 20 babak · 216 perbedaan · 4 alat detektif — bongkar pemalsu sebelum fajar!</p>
     </div>
     <div id="counterBox">
-      <div id="counterLabel">SISA PERBEDAAN</div>
-      <div id="counter">7</div>
+      <div id="counterLabel">BUKTI PALSU TERSISA</div>
+      <div id="counter">6</div>
       <div id="pips"></div>
     </div>
     <div id="stats">
       <div class="stat"><span>Babak</span><b id="levelName">1 · Gerbang Lentera</b></div>
       <div class="stat"><span>Skor</span><b id="score">0</b></div>
       <div class="stat"><span>Kombo</span><b id="combo">×1</b></div>
-      <div class="stat"><span>Waktu</span><b id="clock">∞</b></div>
+      <div class="stat"><span>Fajar</span><b id="clock">∞</b></div>
     </div>
   </header>
+  <div id="caseBar"><span id="caseText">Berkas kasus: 0/216 bukti terkumpul</span><div id="caseTrack"><div id="caseFill"></div></div></div>
   <div id="timerTrack"><div id="timerBar"></div></div>
   <section id="panels">
     <figure class="panelWrap"><figcaption>◀ GAMBAR ASLI</figcaption><canvas id="leftPanel" width="560" height="440"></canvas></figure>
-    <div id="divider"><span id="vsBadge">VS</span><div id="ticker">Temukan bedanya…</div></div>
-    <figure class="panelWrap"><figcaption>GAMBAR KEMBAR ▶</figcaption><canvas id="rightPanel" width="560" height="440"></canvas></figure>
+    <div id="divider"><span id="vsBadge">VS</span><div id="ticker">Pemalsu beraksi semalam… temukan buktinya!</div></div>
+    <figure class="panelWrap"><figcaption>GAMBAR KEMBAR (PALSU) ▶</figcaption><canvas id="rightPanel" width="560" height="440"></canvas></figure>
   </section>
   <footer id="controls">
     <div class="group" id="modeGroup">
@@ -37,19 +38,23 @@
       <button data-mode="kilat" class="modeBtn">⚡ Kilat</button>
       <button data-mode="ahli" class="modeBtn">🔥 Ahli</button>
     </div>
-    <div class="group">
+    <div class="group" id="toolGroup">
+      <button id="lensBtn" title="Kaca Pembesar detektif (L)">🔍 Kaca Pembesar</button>
+      <button id="uvBtn" title="Sinar UV: tinta cap pemalsu berpendar (U)">🔦 Sinar UV</button>
+      <button id="blinkBtn" title="Kedip-Banding: tahan untuk mengedipkan panel (B)">👁 Kedip-Banding</button>
       <button id="hintBtn">💡 Petunjuk <b id="hintCount">5</b></button>
-      <button id="lensBtn">🔍 Lensa</button>
-      <button id="mapBtn">🗺 Peta Babak</button>
+    </div>
+    <div class="group">
+      <button id="mapBtn">🗺 Peta Kasus</button>
       <button id="pauseBtn">⏸ Jeda</button>
       <button id="restartBtn">↻ Ulang</button>
       <button id="soundBtn">🔊 Suara</button>
     </div>
-    <p id="keys">Klik / sentuh beda · Panah + Enter = kursor · H petunjuk · L lensa · P jeda · M peta</p>
+    <p id="keys">Klik = Cap Bukti · L kaca pembesar · U sinar UV · tahan B kedip-banding · H petunjuk · Panah + Enter kursor</p>
   </footer>
   <div id="overlay" hidden>
     <div id="overlayCard">
-      <h2 id="overlayTitle">Peta Babak</h2>
+      <h2 id="overlayTitle">Peta Kasus</h2>
       <p id="overlaySub"></p>
       <div id="levelGrid"></div>
       <div id="overlayActions"></div>

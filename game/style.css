@@ -14,6 +14,9 @@ body{background:radial-gradient(1100px 620px at 50% -8%,#3b2a6d 0%,#1b1440 55%,#
 #stats{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:14px}
 .stat span{color:#bdb2e8;margin-right:7px}
 .stat b{color:#fff}
+#caseBar{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:14px;color:#ffd98a;font-weight:700}
+#caseTrack{flex:1;height:10px;background:#0007;border-radius:99px;overflow:hidden;border:1px solid #ffffff33}
+#caseFill{height:100%;width:0;background:linear-gradient(90deg,#e879f9,#ffd93d,#2ecc71);border-radius:99px;transition:width .3s}
 #timerTrack{height:12px;background:#0007;border-radius:99px;margin:10px 0 8px;overflow:hidden;border:1px solid #ffffff33}
 #timerBar{height:100%;width:100%;background:linear-gradient(90deg,#2ecc71,#ffd93d,#ff6b35);border-radius:99px;transition:width .25s linear}
 #timerBar.low{animation:pulse .5s infinite alternate}
@@ -35,11 +38,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #keys{color:#a99ede;font-size:13px;margin-left:auto}
 #overlay{position:absolute;inset:0;background:#0a0624cc;display:grid;place-items:center;z-index:5;border-radius:8px}
 #overlay[hidden]{display:none}
-#overlayCard{background:linear-gradient(180deg,#2c2166,#1a1247);border:3px solid #ffd98a;border-radius:22px;padding:26px 34px;text-align:center;max-width:860px;box-shadow:0 24px 60px #000}
-#overlayCard h2{font-size:36px;margin-bottom:6px}
-#overlaySub{color:#ffd98a;margin-bottom:18px;font-size:16px}
-#levelGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.levelCard{padding:14px 10px;border-radius:16px;text-align:center;line-height:1.35}
+#overlayCard{background:linear-gradient(180deg,#2c2166,#1a1247);border:3px solid #ffd98a;border-radius:22px;padding:22px 30px;text-align:center;max-width:980px;box-shadow:0 24px 60px #000}
+#overlayCard h2{font-size:34px;margin-bottom:6px}
+#overlaySub{color:#ffd98a;margin-bottom:14px;font-size:15px}
+#levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.levelCard{padding:9px 6px;border-radius:14px;text-align:center;line-height:1.3}
 .levelCard .num{font-size:24px;font-weight:900}
 .levelCard .nm{font-size:13px;display:block}
 .levelCard .stars{color:#ffd93d;font-size:16px;letter-spacing:2px}

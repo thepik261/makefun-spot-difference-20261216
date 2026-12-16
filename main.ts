@@ -1,4 +1,5 @@
-// Pasar Malam Lentera — program penyerahan (Node 22, pustaka standar saja).
+// Kasus Lentera Palsu — 20 babak, 216 perbedaan, 4 alat detektif.
+// Program penyerahan (Node 22, pustaka standar saja).
 // Menyalin game/ dan screenshots/ ke /output lalu menulis dossier.json
 // memakai buildDossier dari vendor/makefun-game.ts (salinan kit, tidak diubah).
 // Di luar grader: MAKEFUN_OUTPUT_DIR=out node main.ts
