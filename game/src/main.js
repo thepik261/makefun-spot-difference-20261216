@@ -19,7 +19,7 @@ const state = {
   score: 0, combo: 1, comboTimer: 0, mistakes: 0, hintsLeft: 5,
   timeLeft: Infinity, timeTotal: Infinity, playing: false, paused: false,
   hintDiff: null, hintUntil: 0, lens: false, hover: null, cursor: { x: 280, y: 220, panel: "left" },
-  ripples: [], shakeUntil: 0, lastTickSecond: -1,
+  ripples: [], floaters: [], shakeUntil: 0, lastTickSecond: -1,
   stars: JSON.parse(localStorage.getItem("lentera-stars") || "[]"),
 };
 
@@ -44,7 +44,7 @@ function startLevel(levelIndex, keepScore = false) {
   const per = MODES[state.mode].timePerDiff;
   state.timeTotal = per ? 30 + per * level.diffs : Infinity;
   state.timeLeft = state.timeTotal;
-  state.playing = true; state.paused = false; state.hintDiff = null; state.ripples = [];
+  state.playing = true; state.paused = false; state.hintDiff = null; state.ripples = []; state.floaters = [];
   leftImage = offscreen(state.items);
   rightImage = offscreen(state.twinItems);
   $("overlay").hidden = true;
@@ -118,6 +118,23 @@ function drawPanel(canvas, image, side) {
       ctx.moveTo(r.x + 13, r.y - 13); ctx.lineTo(r.x - 13, r.y + 13); ctx.stroke();
     }
   }
+  // Teks melayang "+poin" yang naik dan memudar di panel tempat beda ketemu.
+  state.floaters = state.floaters.filter((f) => now - f.at < 1200);
+  for (const f of state.floaters) {
+    if (f.side !== side) continue;
+    const k = (now - f.at) / 1200;
+    const rise = k * 64;
+    const scale = 1 + Math.sin(Math.min(1, k * 3) * Math.PI) * 0.18;
+    ctx.save();
+    ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+    ctx.font = `bold ${Math.round(30 * scale)}px sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 6; ctx.strokeStyle = "#14532d";
+    ctx.strokeText(f.text, f.x, f.y - 34 - rise);
+    ctx.fillStyle = "#7bf1a8";
+    ctx.fillText(f.text, f.x, f.y - 34 - rise);
+    ctx.restore();
+  }
   // Kursor papan ketik.
   if (state.cursor.panel === side && state.playing && !state.paused) {
     ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5;
@@ -160,6 +177,7 @@ function guess(x, y, side) {
     diff.found = true;
     const gained = 100 * state.combo;
     state.score += gained;
+    state.floaters.push({ x: diff.x, y: diff.y, side, text: `+${gained}`, at: performance.now() });
     state.combo = Math.min(8, state.combo + 1);
     state.comboTimer = 6;
     if (state.hintDiff === diff) state.hintDiff = null;
