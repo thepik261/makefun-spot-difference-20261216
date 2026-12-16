@@ -1,0 +1,50 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 620px at 50% -8%,#3b2a6d 0%,#1b1440 55%,#0d0a26 100%);color:#fff7e6;font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+#stage{width:1280px;padding:14px 22px 10px;position:relative}
+#hud{display:flex;align-items:center;gap:22px}
+#brand{flex:1}
+#brand h1{font-size:34px;letter-spacing:.5px;text-shadow:0 3px 0 #7a2d12,0 6px 18px #0009}
+#tagline{color:#ffd98a;font-size:15px;margin-top:2px}
+#counterBox{background:linear-gradient(180deg,#ffcf5c,#f59b23);color:#4a2403;border-radius:16px;padding:6px 22px 8px;text-align:center;box-shadow:0 6px 0 #9a5a08,0 12px 24px #0008;min-width:190px}
+#counterLabel{font-size:11px;font-weight:800;letter-spacing:2px}
+#counter{font-size:44px;font-weight:900;line-height:1}
+#pips{display:flex;gap:4px;justify-content:center;margin-top:4px;flex-wrap:wrap}
+.pip{width:13px;height:13px;border-radius:50%;background:#0003;border:2px solid #7a4a08}
+.pip.found{background:#2ecc71;border-color:#14532d;box-shadow:0 0 8px #2ecc71}
+#stats{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:14px}
+.stat span{color:#bdb2e8;margin-right:7px}
+.stat b{color:#fff}
+#timerTrack{height:12px;background:#0007;border-radius:99px;margin:10px 0 8px;overflow:hidden;border:1px solid #ffffff33}
+#timerBar{height:100%;width:100%;background:linear-gradient(90deg,#2ecc71,#ffd93d,#ff6b35);border-radius:99px;transition:width .25s linear}
+#timerBar.low{animation:pulse .5s infinite alternate}
+@keyframes pulse{from{filter:brightness(.75)}to{filter:brightness(1.35)}}
+#panels{display:flex;gap:10px;align-items:flex-start}
+.panelWrap{background:#120d33;border:3px solid #6d5bd0;border-radius:18px;padding:8px;box-shadow:0 14px 34px #000a}
+.panelWrap figcaption{text-align:center;font-weight:800;letter-spacing:3px;font-size:13px;color:#ffd98a;padding:2px 0 7px}
+canvas{display:block;border-radius:12px;cursor:crosshair;background:#222}
+#divider{width:86px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:150px}
+#vsBadge{background:#e63946;color:#fff;font-weight:900;font-size:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 6px 16px #0009;transform:rotate(-8deg)}
+#ticker{writing-mode:vertical-rl;font-size:13px;color:#cfc6ff;max-height:240px;overflow:hidden;text-align:center}
+#controls{display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.group{display:flex;gap:8px}
+button{background:#2c2166;color:#fff7e6;border:2px solid #6d5bd0;border-radius:12px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #17103d}
+button:hover{background:#3d2f8a;transform:translateY(-1px)}
+button:active{transform:translateY(2px);box-shadow:none}
+button.active{background:#f59b23;border-color:#ffd98a;color:#3d1e02}
+button:disabled{opacity:.45;cursor:not-allowed}
+#keys{color:#a99ede;font-size:13px;margin-left:auto}
+#overlay{position:absolute;inset:0;background:#0a0624cc;display:grid;place-items:center;z-index:5;border-radius:8px}
+#overlay[hidden]{display:none}
+#overlayCard{background:linear-gradient(180deg,#2c2166,#1a1247);border:3px solid #ffd98a;border-radius:22px;padding:26px 34px;text-align:center;max-width:860px;box-shadow:0 24px 60px #000}
+#overlayCard h2{font-size:36px;margin-bottom:6px}
+#overlaySub{color:#ffd98a;margin-bottom:18px;font-size:16px}
+#levelGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.levelCard{padding:14px 10px;border-radius:16px;text-align:center;line-height:1.35}
+.levelCard .num{font-size:24px;font-weight:900}
+.levelCard .nm{font-size:13px;display:block}
+.levelCard .stars{color:#ffd93d;font-size:16px;letter-spacing:2px}
+.levelCard.locked{opacity:.45}
+#overlayActions{display:flex;gap:12px;justify-content:center;margin-top:20px}
+#overlayActions button{font-size:18px;padding:12px 26px}
+#toast{position:absolute;left:50%;top:118px;transform:translateX(-50%);background:#2ecc71;color:#06351a;font-weight:900;font-size:22px;padding:10px 28px;border-radius:99px;box-shadow:0 10px 26px #000a;z-index:6}
+#toast[hidden]{display:none}
