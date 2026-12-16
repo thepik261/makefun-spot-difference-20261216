@@ -1,5 +1,9 @@
 # 🏮 Pasar Malam Lentera — 12 Babak · 96 Perbedaan · 3 Mode
 
+[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/thepik261/makefun-spot-difference-20261216/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/thepik261/makefun-spot-difference-20261216/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+
 Game cari-perbedaan (spot the difference) berbahasa Indonesia yang berjalan
 sepenuhnya offline di peramban desktop: dua gambar nyaris identik berdampingan,
 klik bedanya di panel mana pun, penanda cincin hijau muncul di kedua panel, dan
